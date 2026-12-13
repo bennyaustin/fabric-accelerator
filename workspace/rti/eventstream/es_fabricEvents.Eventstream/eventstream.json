@@ -1,61 +1,53 @@
 {
   "sources": [
     {
-      "id": "090ffc27-01c4-48fa-9852-1164a4f0da88",
-      "name": "L1Transform-Generic-Fabric",
-      "type": "FabricJobEvents",
+      "id": "01cdda92-5705-46ab-a64c-8161a3e441f0",
+      "name": "lh-silver-storage",
+      "type": "FabricOneLakeEvents",
       "properties": {
-        "eventScope": "Item",
+        "tenantId": "4e921ed2-9b1c-457c-a917-16ef468eb90a",
         "workspaceId": "8d8d00a7-0e8a-4e3b-8c0e-8dcafac7adec",
-        "itemId": "3e035f81-2c25-416b-9009-b7ba22e444ab",
+        "itemId": "cc80a0ab-603d-4df9-bdfc-c35a7e8ab095",
+        "oneLakePaths": [
+          "/Tables",
+          "/Files"
+        ],
         "includedEventTypes": [
-          "Microsoft.Fabric.JobEvents.ItemJobCreated",
-          "Microsoft.Fabric.JobEvents.ItemJobStatusChanged",
-          "Microsoft.Fabric.JobEvents.ItemJobSucceeded",
-          "Microsoft.Fabric.JobEvents.ItemJobFailed"
+          "Microsoft.Fabric.OneLake.FileCreated",
+          "Microsoft.Fabric.OneLake.FileDeleted",
+          "Microsoft.Fabric.OneLake.FileRenamed",
+          "Microsoft.Fabric.OneLake.FolderCreated",
+          "Microsoft.Fabric.OneLake.FolderDeleted",
+          "Microsoft.Fabric.OneLake.FolderRenamed"
         ],
         "filters": []
       }
     },
     {
-      "id": "1f00e84d-959f-46bd-b2d7-ce8cb28d6f18",
+      "id": "200a0892-36c3-4d8f-bc4d-50c7b741324b",
+      "name": "Master-ELT-MirrorDB",
+      "type": "FabricJobEvents",
+      "properties": {
+        "eventScope": "Item",
+        "workspaceId": "8d8d00a7-0e8a-4e3b-8c0e-8dcafac7adec",
+        "itemId": "f6fbd55e-12b9-4ac8-9e6e-a37049dcca2d",
+        "includedEventTypes": [],
+        "filters": []
+      }
+    },
+    {
+      "id": "391d8fa3-1dab-43cd-841d-6abf44f41632",
       "name": "Fabric-Accelerator-Workspace",
       "type": "FabricWorkspaceItemEvents",
       "properties": {
         "eventScope": "Workspace",
         "workspaceId": "8d8d00a7-0e8a-4e3b-8c0e-8dcafac7adec",
-        "includedEventTypes": [
-          "Microsoft.Fabric.ItemCreateSucceeded",
-          "Microsoft.Fabric.ItemCreateFailed",
-          "Microsoft.Fabric.ItemUpdateSucceeded",
-          "Microsoft.Fabric.ItemUpdateFailed",
-          "Microsoft.Fabric.ItemDeleteSucceeded",
-          "Microsoft.Fabric.ItemDeleteFailed",
-          "Microsoft.Fabric.ItemReadSucceeded",
-          "Microsoft.Fabric.ItemReadFailed"
-        ],
+        "includedEventTypes": [],
         "filters": []
       }
     },
     {
-      "id": "37054380-0a31-4806-8e12-e38862e7151a",
-      "name": "Master-ELT-ASQL",
-      "type": "FabricJobEvents",
-      "properties": {
-        "eventScope": "Item",
-        "workspaceId": "8d8d00a7-0e8a-4e3b-8c0e-8dcafac7adec",
-        "itemId": "02b37a75-fb44-4efb-9d88-b6171a4d0d7d",
-        "includedEventTypes": [
-          "Microsoft.Fabric.JobEvents.ItemJobCreated",
-          "Microsoft.Fabric.JobEvents.ItemJobStatusChanged",
-          "Microsoft.Fabric.JobEvents.ItemJobSucceeded",
-          "Microsoft.Fabric.JobEvents.ItemJobFailed"
-        ],
-        "filters": []
-      }
-    },
-    {
-      "id": "5fb7fe30-07a8-43a1-9296-6fa570bbafa2",
+      "id": "68afbafb-0d87-42a5-84ff-bd7c12d041a8",
       "name": "dw-gold",
       "type": "FabricOneLakeEvents",
       "properties": {
@@ -77,24 +69,31 @@
       }
     },
     {
-      "id": "b8778268-3533-44ad-b1a2-8a928e1beefa",
-      "name": "Master-ELT-MirrorDB",
+      "id": "6e5af142-9179-4fde-bf46-b43b8c623d2c",
+      "name": "Optimize-DeltaLake-Tables",
       "type": "FabricJobEvents",
       "properties": {
         "eventScope": "Item",
         "workspaceId": "8d8d00a7-0e8a-4e3b-8c0e-8dcafac7adec",
-        "itemId": "f6fbd55e-12b9-4ac8-9e6e-a37049dcca2d",
-        "includedEventTypes": [
-          "Microsoft.Fabric.JobEvents.ItemJobCreated",
-          "Microsoft.Fabric.JobEvents.ItemJobStatusChanged",
-          "Microsoft.Fabric.JobEvents.ItemJobSucceeded",
-          "Microsoft.Fabric.JobEvents.ItemJobFailed"
-        ],
+        "itemId": "dcbe357b-2a94-4d28-a21f-8e2300e33f89",
+        "includedEventTypes": [],
         "filters": []
       }
     },
     {
-      "id": "c9169667-6d84-4650-9eea-88aeb3498274",
+      "id": "78755459-44dd-4062-85ca-322f3eba2394",
+      "name": "L1Transform-Generic-Fabric",
+      "type": "FabricJobEvents",
+      "properties": {
+        "eventScope": "Item",
+        "workspaceId": "8d8d00a7-0e8a-4e3b-8c0e-8dcafac7adec",
+        "itemId": "3e035f81-2c25-416b-9009-b7ba22e444ab",
+        "includedEventTypes": [],
+        "filters": []
+      }
+    },
+    {
+      "id": "dc6acc3a-3151-4c16-b60c-12527087ed41",
       "name": "lh-bronze-storage",
       "type": "FabricOneLakeEvents",
       "properties": {
@@ -117,13 +116,13 @@
       }
     },
     {
-      "id": "e715f26e-6a5d-4200-a6b3-ea5455b231f1",
-      "name": "Optimize-DeltaLake-Tabless",
+      "id": "eaff943e-11e2-43f6-a28a-db5cc08b1dff",
+      "name": "Master-ELT-ASQL",
       "type": "FabricJobEvents",
       "properties": {
         "eventScope": "Item",
         "workspaceId": "8d8d00a7-0e8a-4e3b-8c0e-8dcafac7adec",
-        "itemId": "dcbe357b-2a94-4d28-a21f-8e2300e33f89",
+        "itemId": "02b37a75-fb44-4efb-9d88-b6171a4d0d7d",
         "includedEventTypes": [
           "Microsoft.Fabric.JobEvents.ItemJobCreated",
           "Microsoft.Fabric.JobEvents.ItemJobStatusChanged",
@@ -132,169 +131,11 @@
         ],
         "filters": []
       }
-    },
-    {
-      "id": "f4104096-9f8d-464f-be4c-513c4fb7c4c9",
-      "name": "lh-silver-storage",
-      "type": "FabricOneLakeEvents",
-      "properties": {
-        "tenantId": "4e921ed2-9b1c-457c-a917-16ef468eb90a",
-        "workspaceId": "8d8d00a7-0e8a-4e3b-8c0e-8dcafac7adec",
-        "itemId": "cc80a0ab-603d-4df9-bdfc-c35a7e8ab095",
-        "oneLakePaths": [
-          "/Tables",
-          "/Files"
-        ],
-        "includedEventTypes": [
-          "Microsoft.Fabric.OneLake.FileCreated",
-          "Microsoft.Fabric.OneLake.FileDeleted",
-          "Microsoft.Fabric.OneLake.FileRenamed",
-          "Microsoft.Fabric.OneLake.FolderCreated",
-          "Microsoft.Fabric.OneLake.FolderDeleted",
-          "Microsoft.Fabric.OneLake.FolderRenamed"
-        ],
-        "filters": []
-      }
     }
   ],
   "destinations": [
     {
-      "id": "4b20a84f-1921-4390-b171-dafd6e073179",
-      "name": "storageEvents",
-      "type": "Eventhouse",
-      "properties": {
-        "dataIngestionMode": "ProcessedIngestion",
-        "workspaceId": "00000000-0000-0000-0000-000000000000",
-        "itemId": "b22b1edd-6292-97ea-4089-fe9314ea1177",
-        "databaseName": "kdb_fabricEvents",
-        "tableName": "storageEvents",
-        "inputSerialization": {
-          "type": "Json",
-          "properties": {
-            "encoding": "UTF8"
-          }
-        }
-      },
-      "inputNodes": [
-        {
-          "name": "Filter_OnelakeEvents"
-        }
-      ],
-      "inputSchemas": [
-        {
-          "name": "Filter_OnelakeEvents",
-          "schema": {
-            "columns": [
-              {
-                "name": "specversion",
-                "type": "Nvarchar(max)",
-                "fields": null,
-                "items": null
-              },
-              {
-                "name": "id",
-                "type": "Nvarchar(max)",
-                "fields": null,
-                "items": null
-              },
-              {
-                "name": "type",
-                "type": "Nvarchar(max)",
-                "fields": null,
-                "items": null
-              },
-              {
-                "name": "time",
-                "type": "DateTime",
-                "fields": null,
-                "items": null
-              },
-              {
-                "name": "source",
-                "type": "Nvarchar(max)",
-                "fields": null,
-                "items": null
-              },
-              {
-                "name": "subject",
-                "type": "Nvarchar(max)",
-                "fields": null,
-                "items": null
-              },
-              {
-                "name": "data",
-                "type": "Record",
-                "fields": [
-                  {
-                    "name": "api",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "clientRequestId",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "requestId",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "eTag",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "contentType",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "contentLength",
-                    "type": "BigInt",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "contentOffset",
-                    "type": "BigInt",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "blobUrl",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "url",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "sequencer",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  }
-                ],
-                "items": null
-              }
-            ]
-          }
-        }
-      ]
-    },
-    {
-      "id": "4bae2697-4847-4805-9967-e6599be29cdd",
+      "id": "1173c3ad-a48f-49f4-8ee5-f5da560c1660",
       "name": "workspaceEvents",
       "type": "Eventhouse",
       "properties": {
@@ -321,13 +162,25 @@
           "schema": {
             "columns": [
               {
+                "name": "source",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
                 "name": "specversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
               },
               {
-                "name": "id",
+                "name": "datacontenttype",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "dataschemaversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
@@ -345,13 +198,13 @@
                 "items": null
               },
               {
-                "name": "source",
+                "name": "subject",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
               },
               {
-                "name": "subject",
+                "name": "id",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
@@ -361,61 +214,109 @@
                 "type": "Record",
                 "fields": [
                   {
-                    "name": "api",
+                    "name": "capacityId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "clientRequestId",
+                    "name": "executingPrincipalId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "requestId",
+                    "name": "executingPrincipalType",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "eTag",
+                    "name": "workspaceId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentType",
+                    "name": "workspaceName",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentLength",
+                    "name": "itemId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemName",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemKind",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobDefinitionObjectId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInstanceId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobScheduleTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStartTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInvokeType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobPermission",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStatus",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "durationMs",
                     "type": "BigInt",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentOffset",
-                    "type": "BigInt",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "blobUrl",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "url",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "sequencer",
+                    "name": "errorMessage",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
@@ -429,7 +330,7 @@
       ]
     },
     {
-      "id": "7f5758fc-759c-46ea-bcdd-fa0ac58d7c60",
+      "id": "482edbc6-c9fa-4f19-b722-957b998f27b4",
       "name": "jobEvents",
       "type": "Eventhouse",
       "properties": {
@@ -456,13 +357,25 @@
           "schema": {
             "columns": [
               {
+                "name": "source",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
                 "name": "specversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
               },
               {
-                "name": "id",
+                "name": "datacontenttype",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "dataschemaversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
@@ -480,8 +393,197 @@
                 "items": null
               },
               {
+                "name": "subject",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "id",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "data",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "capacityId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "executingPrincipalId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "executingPrincipalType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "workspaceId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "workspaceName",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemName",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemKind",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobDefinitionObjectId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInstanceId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobScheduleTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStartTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInvokeType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobPermission",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStatus",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "durationMs",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "errorMessage",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "913591a1-8243-4f62-a196-c7d62c64b71d",
+      "name": "storageEvents",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "b22b1edd-6292-97ea-4089-fe9314ea1177",
+        "databaseName": "kdb_fabricEvents",
+        "tableName": "storageEvents",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "Filter_OnelakeEvents"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "Filter_OnelakeEvents",
+          "schema": {
+            "columns": [
+              {
                 "name": "source",
                 "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "specversion",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "datacontenttype",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "dataschemaversion",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "type",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "time",
+                "type": "DateTime",
                 "fields": null,
                 "items": null
               },
@@ -492,65 +594,119 @@
                 "items": null
               },
               {
+                "name": "id",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
                 "name": "data",
                 "type": "Record",
                 "fields": [
                   {
-                    "name": "api",
+                    "name": "capacityId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "clientRequestId",
+                    "name": "executingPrincipalId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "requestId",
+                    "name": "executingPrincipalType",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "eTag",
+                    "name": "workspaceId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentType",
+                    "name": "workspaceName",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentLength",
+                    "name": "itemId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemName",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemKind",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobDefinitionObjectId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInstanceId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobScheduleTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStartTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInvokeType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobPermission",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStatus",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "durationMs",
                     "type": "BigInt",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentOffset",
-                    "type": "BigInt",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "blobUrl",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "url",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "sequencer",
+                    "name": "errorMessage",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
@@ -593,7 +749,7 @@
           "name": "Master-ELT-MirrorDB"
         },
         {
-          "name": "Optimize-DeltaLake-Tabless"
+          "name": "Optimize-DeltaLake-Tables"
         }
       ]
     }
@@ -631,13 +787,25 @@
           "schema": {
             "columns": [
               {
+                "name": "source",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
                 "name": "specversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
               },
               {
-                "name": "id",
+                "name": "datacontenttype",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "dataschemaversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
@@ -655,13 +823,13 @@
                 "items": null
               },
               {
-                "name": "source",
+                "name": "subject",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
               },
               {
-                "name": "subject",
+                "name": "id",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
@@ -671,61 +839,109 @@
                 "type": "Record",
                 "fields": [
                   {
-                    "name": "api",
+                    "name": "capacityId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "clientRequestId",
+                    "name": "executingPrincipalId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "requestId",
+                    "name": "executingPrincipalType",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "eTag",
+                    "name": "workspaceId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentType",
+                    "name": "workspaceName",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentLength",
+                    "name": "itemId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemName",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemKind",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobDefinitionObjectId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInstanceId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobScheduleTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStartTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInvokeType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobPermission",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStatus",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "durationMs",
                     "type": "BigInt",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentOffset",
-                    "type": "BigInt",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "blobUrl",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "url",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "sequencer",
+                    "name": "errorMessage",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
@@ -770,13 +986,25 @@
           "schema": {
             "columns": [
               {
+                "name": "source",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
                 "name": "specversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
               },
               {
-                "name": "id",
+                "name": "datacontenttype",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "dataschemaversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
@@ -794,13 +1022,13 @@
                 "items": null
               },
               {
-                "name": "source",
+                "name": "subject",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
               },
               {
-                "name": "subject",
+                "name": "id",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
@@ -810,61 +1038,109 @@
                 "type": "Record",
                 "fields": [
                   {
-                    "name": "api",
+                    "name": "capacityId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "clientRequestId",
+                    "name": "executingPrincipalId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "requestId",
+                    "name": "executingPrincipalType",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "eTag",
+                    "name": "workspaceId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentType",
+                    "name": "workspaceName",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentLength",
+                    "name": "itemId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemName",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemKind",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobDefinitionObjectId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInstanceId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobScheduleTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStartTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInvokeType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobPermission",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStatus",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "durationMs",
                     "type": "BigInt",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentOffset",
-                    "type": "BigInt",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "blobUrl",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "url",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "sequencer",
+                    "name": "errorMessage",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
@@ -909,13 +1185,25 @@
           "schema": {
             "columns": [
               {
+                "name": "source",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
                 "name": "specversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
               },
               {
-                "name": "id",
+                "name": "datacontenttype",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "dataschemaversion",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
@@ -933,13 +1221,13 @@
                 "items": null
               },
               {
-                "name": "source",
+                "name": "subject",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
               },
               {
-                "name": "subject",
+                "name": "id",
                 "type": "Nvarchar(max)",
                 "fields": null,
                 "items": null
@@ -949,61 +1237,109 @@
                 "type": "Record",
                 "fields": [
                   {
-                    "name": "api",
+                    "name": "capacityId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "clientRequestId",
+                    "name": "executingPrincipalId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "requestId",
+                    "name": "executingPrincipalType",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "eTag",
+                    "name": "workspaceId",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentType",
+                    "name": "workspaceName",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentLength",
+                    "name": "itemId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemName",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "itemKind",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobDefinitionObjectId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInstanceId",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobScheduleTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStartTime",
+                    "type": "DateTime",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobInvokeType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobPermission",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobStatus",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "jobType",
+                    "type": "Nvarchar(max)",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "durationMs",
                     "type": "BigInt",
                     "fields": null,
                     "items": null
                   },
                   {
-                    "name": "contentOffset",
-                    "type": "BigInt",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "blobUrl",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "url",
-                    "type": "Nvarchar(max)",
-                    "fields": null,
-                    "items": null
-                  },
-                  {
-                    "name": "sequencer",
+                    "name": "errorMessage",
                     "type": "Nvarchar(max)",
                     "fields": null,
                     "items": null
