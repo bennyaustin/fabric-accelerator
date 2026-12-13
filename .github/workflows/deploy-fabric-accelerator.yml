@@ -14,6 +14,7 @@ env:
   SILVER_LH: silver_fabric_accelerator
   GOLD_DW: gold_fabric_accelerator
   WIDE_WORLD_IMPORTERS_CONNECTION_ID: e7157cca-2804-4e70-aa69-4dfd188471cf
+  
 
 jobs:
   deploy-fabric-accelerator:
@@ -62,7 +63,7 @@ jobs:
      OLD_MASTER_LEVEL2_TRANSFORM_PIPELINE_LOGICAL_ID: 29ca711a-e20f-457c-a619-35b0310193ad
      OLD_OPTIMIZE_DELTA_TABLES_NOTEBOOK_ID: dcbe357b-2a94-4d28-a21f-8e2300e33f89
      OLD_L1_TRANSFORM_GENERIC_NOTEBOOK_ID: 3e035f81-2c25-416b-9009-b7ba22e444ab
-     OLD_WWI_MIRROR_DB_CONNECTION_ID: 69dfd2df-8257-4218-8002-a4222dc3d1a6
+     OLD_WWI_MIRROR_DB_CONNECTION_ID: c5406f77-6d39-4ea2-986a-19331810a833
 
     runs-on: ubuntu-latest
     steps:
