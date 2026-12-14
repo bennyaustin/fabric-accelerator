@@ -1263,7 +1263,7 @@ jobs:
           uses: Azure/sql-action@v2.3
           with:
             connection-string: ${{ steps.get_golddw_connection_string.outputs.gold_dw_connection_string }}
-            path: ${{ github.workspace }}\workspace\warehouse\dw_gold.Warehouse\bin\Release\dw_gold.dacpac
+            path: '${{ github.workspace }}\workspace\warehouse\dw_gold.Warehouse\bin\Any CPU\Release\dw_gold.dacpac'
             action: Publish
             skip-firewall-check: true
 
