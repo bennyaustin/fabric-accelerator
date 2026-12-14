@@ -209,7 +209,7 @@ jobs:
             MirrorDBExists=$(fab exists $WORKSPACE_NAME.Workspace/WideWorldImporters-mirror.MirroredDatabase | tr -d '[:space:]')
           
             if [ "$MirrorDBExists" != "*true" ]; then
-                mirroring=$(jq '.' "${GITHUB_WORKSPACE}/workspace/mirror/WideWorldImporters-mirror.MirroredDatabase/mirroring.json" | base64)
+                mirroring=$(jq '.' "${GITHUB_WORKSPACE}/workspace/mirror/b74ddfed-e5dd-8d0c-4dac-bd2ecb2f7545.MirroredDatabase/mirroring.json" | base64)
                 folderId=$(fab get $WORKSPACE_NAME.Workspace/mirror.Folder -q id | tr -d '\r')
                 jsonPayload=$(jq -n \
                           --arg displayName "WideWorldImporters-mirror" \
@@ -1222,6 +1222,7 @@ jobs:
           shell: pwsh
           run: |
             msbuild "${{ github.workspace }}\workspace\warehouse\dw_gold.Warehouse\dw_gold.sqlproj" `
+              /restore `
               /p:Configuration=Release `
               /p:Platform="Any CPU" `
               /p:WarningLevel=0
@@ -1262,7 +1263,7 @@ jobs:
           uses: Azure/sql-action@v2.3
           with:
             connection-string: ${{ steps.get_golddw_connection_string.outputs.gold_dw_connection_string }}
-            path: ${{ github.workspace }}\workspace\warehouse\dw_gold.Warehouse\bin\Release\dw_gold.dacpac
+            path: '${{ github.workspace }}\workspace\warehouse\dw_gold.Warehouse\bin\Any CPU\Release\dw_gold.dacpac'
             action: Publish
             skip-firewall-check: true
 
